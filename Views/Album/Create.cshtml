@@ -1,0 +1,21 @@
+@model AlbumPro.Models.Album
+@{
+    ViewData["Title"] = "Create Album";
+}
+
+
+<div class="card shadow">
+    <div class="card-header">@ViewData["Title"]</div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" id="myform" name="myform">
+           
+            @Html.EditorFor(model => model, "Album")
+
+            
+            <div class="d-flex justify-content-between mt-3 px-3 py-3">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-controller="Album" asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

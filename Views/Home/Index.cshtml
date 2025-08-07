@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="d-flex flex-column justify-content-center align-items-center vh-100 bg-light text-dark">
+    <h1 class="display-1 fw-bold mb-4" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; letter-spacing: 4px; color: #2c3e50;">
+        The new star could be you
+    </h1>
+
+    <p class="lead mb-4 px-3 text-center" style="max-width: 600px; font-size: 1.25rem;">
+        Welcome to <span class="text-primary fw-bold">AlbumList</span> — where <br /> your music collection shines brighter than ever!
+    </p>
+
+    <a asp-controller="Album" asp-action="Index" class="btn btn-primary btn-lg px-5 shadow-lg" style="border-radius: 50px;">
+        Explore Albums &nbsp; <i class="bi bi-music-note-list"></i>
+    </a>
+</div>

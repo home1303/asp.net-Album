@@ -1,0 +1,49 @@
+@model AlbumPro.Models.Album
+@Html.HiddenFor(model => model.Createby)
+@Html.HiddenFor(model => model.Updateby)
+@Html.HiddenFor(model => model.Createdate)
+@Html.HiddenFor(model => model.Updatedate)
+@Html.HiddenFor(model => model.Isdeleted)
+@Html.HiddenFor(model => model.Id)
+@Html.HiddenFor(model => model.IdFile)
+
+<div class="form-group">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label>Upload Cover Image</label>
+
+    @if (Model.IdFileNavigation != null && !string.IsNullOrEmpty(Model.IdFileNavigation.Filepath))
+    {
+        <div class="mb-2">
+            <img src="@Model.IdFileNavigation.Filepath" alt="Cover Image" style="max-height:150px; max-width:150px;" />
+        </div>
+
+    }
+
+    <input name="coverphoto" type="file" class="form-control" />
+    <span asp-validation-for="IdFile" class="text-danger"></span>
+
+    <small class="form-text text-danger">
+        *only (JPEG, GIF, and PNG)
+    </small>
+    
+
+</div>
+
+
+<div class="form-group">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="text-end mt-2">
+    <button type="submit" name="Addsn" value="true" class="btn btn-dark btn-sm">+ Add Song</button>
+</div>
+<div class="form-group">
+    @Html.EditorFor(model => model.Songs)
+</div>
